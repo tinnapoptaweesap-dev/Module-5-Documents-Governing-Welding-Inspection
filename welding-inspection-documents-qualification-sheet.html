@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ชีทสรุปฉบับสมบูรณ์: เอกสารที่ใช้กำกับงานตรวจสอบและการรับรองคุณสมบัติงานเชื่อม</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Anuphan:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f7f5f0;--ink:#1c2125;--ink-soft:#41494f;
+    --steel:#2b4a63;--steel-dk:#1d3447;
+    --arc:#e3681c;--arc-dk:#b6500f;
+    --line:#d4cdbf;--line-soft:#e6e0d4;--slate:#5a6168;
+    --card:#fffefb;--good:#2f7d52;--bad:#b23b3b;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Sarabun",-apple-system,"Tahoma","Leelawadee UI",sans-serif;
+    font-weight:400;font-size:16.5px;line-height:1.74;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 22px 90px;}
+
+  /* HERO */
+  .hero{margin:0 -22px 0;padding:46px 22px 40px;
+    background:linear-gradient(180deg,rgba(29,52,71,.96),rgba(29,52,71,.96)),
+      repeating-linear-gradient(0deg,transparent 0 38px,rgba(255,255,255,.05) 38px 39px),
+      repeating-linear-gradient(90deg,transparent 0 38px,rgba(255,255,255,.05) 38px 39px);
+    color:#eef3f6;border-bottom:4px solid var(--arc);}
+  .hero .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.22em;
+    text-transform:uppercase;color:#9ec3df;margin-bottom:14px;}
+  .hero h1{font-family:"Anuphan",sans-serif;font-weight:700;
+    font-size:clamp(27px,5.2vw,42px);line-height:1.18;margin:0 0 14px;letter-spacing:-.01em;}
+  .hero .sub{font-size:16px;color:#c5d4e0;max-width:720px;margin:0 0 22px;}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:8px 10px;
+    font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.04em;}
+  .hero .meta span{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);
+    padding:5px 11px;border-radius:3px;}
+  .hero .arc-tag{background:var(--arc)!important;border-color:var(--arc)!important;color:#fff!important;}
+
+  /* TOC */
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:8px;
+    padding:22px 24px;margin:28px 0 8px;box-shadow:0 1px 0 rgba(0,0,0,.02);}
+  .toc h2{font-family:"Anuphan",sans-serif;font-size:18px;margin:0 0 14px;color:var(--steel-dk);}
+  .toc ol{margin:0;padding:0;list-style:none;counter-reset:toc;
+    display:grid;grid-template-columns:1fr 1fr;gap:2px 26px;}
+  .toc li{counter-increment:toc;border-bottom:1px dotted var(--line);padding:7px 0;}
+  .toc li a{text-decoration:none;color:var(--ink-soft);font-size:15px;
+    display:flex;gap:10px;align-items:baseline;}
+  .toc li a::before{content:counter(toc,decimal-leading-zero);
+    font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--arc);min-width:24px;}
+  .toc li a:hover{color:var(--steel);}
+  @media(max-width:620px){.toc ol{grid-template-columns:1fr;}}
+
+  /* SECTIONS */
+  section{padding-top:34px;margin-top:14px;}
+  .sec-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:8px;
+    border-bottom:2px solid var(--steel);padding-bottom:10px;}
+  .sec-num{font-family:"IBM Plex Mono",monospace;font-weight:600;
+    background:var(--steel);color:#fff;width:40px;height:40px;min-width:40px;border-radius:6px;
+    display:flex;align-items:center;justify-content:center;font-size:16px;margin-top:2px;}
+  .sec-head h2{font-family:"Anuphan",sans-serif;font-weight:700;font-size:23px;
+    margin:0;line-height:1.25;color:var(--steel-dk);}
+  .sec-head .en{display:block;font-family:"IBM Plex Mono",monospace;font-size:12px;
+    font-weight:400;letter-spacing:.08em;color:var(--slate);text-transform:uppercase;margin-top:3px;}
+
+  h3{font-family:"Anuphan",sans-serif;font-weight:600;font-size:18px;color:var(--steel-dk);margin:28px 0 8px;}
+  h3 .en{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--slate);
+    font-weight:400;letter-spacing:.05em;margin-left:6px;}
+  h4.inl{font-family:"Anuphan",sans-serif;font-weight:600;font-size:16px;color:var(--steel-dk);margin:18px 0 4px;}
+  p{margin:9px 0;}
+  strong{font-weight:600;color:var(--ink);}
+  em{font-style:normal;color:var(--arc-dk);font-weight:500;}
+  .mono{font-family:"IBM Plex Mono",monospace;font-size:.9em;
+    background:#ece6da;padding:1px 6px;border-radius:3px;color:var(--steel-dk);}
+  .fig{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--slate);
+    border:1px solid var(--line);border-radius:3px;padding:0 5px;margin-left:4px;white-space:nowrap;}
+
+  ul.clean{margin:9px 0;padding-left:0;list-style:none;}
+  ul.clean li{position:relative;padding-left:22px;margin:6px 0;}
+  ul.clean li::before{content:"";position:absolute;left:3px;top:11px;
+    width:7px;height:7px;background:var(--arc);transform:rotate(45deg);}
+  ul.dash{margin:6px 0 6px 4px;padding-left:18px;list-style:none;}
+  ul.dash li{position:relative;padding-left:14px;margin:4px 0;}
+  ul.dash li::before{content:"–";position:absolute;left:0;color:var(--slate);}
+  ol.num{margin:9px 0;padding-left:24px;}
+  ol.num li{margin:6px 0;padding-left:4px;}
+
+  /* CALLOUTS */
+  .note{border-radius:8px;padding:14px 18px 14px 16px;margin:18px 0;border-left:5px solid;font-size:15.5px;}
+  .note .lbl{font-family:"Anuphan",sans-serif;font-weight:600;font-size:13.5px;
+    display:block;margin-bottom:4px;letter-spacing:.02em;text-transform:uppercase;}
+  .tip{background:#fbf2e8;border-color:var(--arc);}.tip .lbl{color:var(--arc-dk);}
+  .key{background:#eaf1f6;border-color:var(--steel);}.key .lbl{color:var(--steel-dk);}
+  .warnbox{background:#fbecec;border-color:var(--bad);}.warnbox .lbl{color:var(--bad);}
+
+  /* TABLES */
+  .tbl-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:8px;}
+  table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--card);min-width:540px;}
+  caption{caption-side:top;text-align:left;font-family:"Anuphan",sans-serif;font-weight:600;
+    font-size:14px;color:var(--steel-dk);padding:10px 14px 6px;}
+  th{background:var(--steel-dk);color:#eef3f6;text-align:left;padding:9px 13px;
+    font-weight:600;font-size:13.5px;border-bottom:2px solid var(--arc);}
+  td{padding:9px 13px;border-bottom:1px solid var(--line-soft);vertical-align:top;}
+  tbody tr:nth-child(even){background:#faf8f3;}
+  td.code,th.code{font-family:"IBM Plex Mono",monospace;font-size:13px;white-space:nowrap;color:var(--steel-dk);}
+  .pill{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:11.5px;
+    padding:2px 7px;border-radius:10px;font-weight:500;}
+  .p-man{background:#fbecec;color:var(--bad);}.p-non{background:#eaf1f6;color:var(--steel-dk);}
+
+  /* CARD GRIDS */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0;}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;}
+  .card h4{font-family:"Anuphan",sans-serif;margin:0 0 8px;font-size:16px;color:var(--steel-dk);}
+  .card .tag{font-family:"IBM Plex Mono",monospace;font-size:11px;color:#fff;background:var(--arc);
+    padding:2px 8px;border-radius:10px;display:inline-block;margin-bottom:8px;}
+  @media(max-width:760px){.grid3{grid-template-columns:1fr;}}
+  @media(max-width:620px){.grid2{grid-template-columns:1fr;}}
+
+  /* GLOSSARY */
+  .gloss{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 0;margin:16px 0;}
+  .gloss dl{margin:0;display:grid;grid-template-columns:185px 1fr;}
+  .gloss dt{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:500;color:var(--steel-dk);
+    padding:9px 16px;border-bottom:1px solid var(--line-soft);}
+  .gloss dd{margin:0;padding:9px 16px;border-bottom:1px solid var(--line-soft);font-size:15px;}
+  @media(max-width:560px){.gloss dl{grid-template-columns:1fr;}
+    .gloss dt{border-bottom:none;padding-bottom:0;}}
+
+  .footer{margin-top:50px;padding-top:22px;border-top:2px solid var(--steel);font-size:13.5px;color:var(--slate);}
+  .footer .en{font-family:"IBM Plex Mono",monospace;font-size:11.5px;}
+  .totop{position:fixed;right:18px;bottom:18px;background:var(--steel-dk);color:#fff;border:none;
+    width:46px;height:46px;border-radius:50%;font-size:18px;cursor:pointer;
+    box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;z-index:50;}
+  .totop.show{opacity:.92;pointer-events:auto;}
+
+  @media print{
+    body{background:#fff;font-size:11.5pt;}
+    .hero{margin:0;border-bottom:3px solid #000;}
+    .totop{display:none;}
+    .note,.tbl-wrap,.grid2,.grid3,.gloss,.card{page-break-inside:avoid;}
+    a{color:inherit;text-decoration:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap" style="padding-bottom:0;padding-top:0;">
+    <div class="eyebrow">CWI Study Sheet · Module 5 · ฉบับสมบูรณ์</div>
+    <h1>เอกสารที่ใช้กำกับงานตรวจสอบ<br>และการรับรองคุณสมบัติงานเชื่อม</h1>
+    <p class="sub">Documents Governing Welding Inspection &amp; Qualification — ชีทสรุปแบบจัดเต็ม ครอบคลุมทุกหน้าของสไลด์ (83 หน้า) ไม่ตัดทอนเนื้อหาต้นฉบับ พร้อมเนื้อหาเสริมและตารางอ้างอิงสำหรับนักเรียน Welding Inspector</p>
+    <div class="meta">
+      <span>DRAWINGS</span><span>CODES</span><span>STANDARDS</span>
+      <span>SPECIFICATIONS</span><span>MATERIAL CONTROL</span><span>UNS</span>
+      <span class="arc-tag">WPS / PQR / WPQ</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <nav class="toc">
+    <h2>สารบัญ</h2>
+    <ol>
+      <li><a href="#s1">บทบาทของเอกสารต่อ Inspector</a></li>
+      <li><a href="#s2">เอกสารหลัก 4 ประเภท &amp; ลำดับชั้น</a></li>
+      <li><a href="#s3">DRAWINGS — แบบงาน</a></li>
+      <li><a href="#s4">CODES — ประมวลข้อบังคับ</a></li>
+      <li><a href="#s5">STANDARDS — มาตรฐาน</a></li>
+      <li><a href="#s6">SPECIFICATIONS — ข้อกำหนด</a></li>
+      <li><a href="#s7">การควบคุมวัสดุ (Material Control)</a></li>
+      <li><a href="#s8">การระบุโลหะผสม &amp; UNS</a></li>
+      <li><a href="#s9">โครงสร้างของ Material Spec</a></li>
+      <li><a href="#s10">ภาพรวมการรับรองคุณสมบัติ</a></li>
+      <li><a href="#s11">การรับรองกรรมวิธี (Procedure)</a></li>
+      <li><a href="#s12">การรับรองช่างเชื่อม (Welder)</a></li>
+      <li><a href="#s13">เนื้อหาเสริม: ตำแหน่ง &amp; F-Number</a></li>
+      <li><a href="#s14">สรุป &amp; ประเด็นข้อสอบ</a></li>
+      <li><a href="#s15">อภิธานศัพท์ (Glossary)</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1 -->
+  <section id="s1">
+    <div class="sec-head"><div class="sec-num">01</div>
+      <h2>บทบาทของเอกสารต่อผู้ตรวจสอบงานเชื่อม<span class="en">Why the Inspector Needs Documents</span></h2></div>
+    <p>งานตรวจสอบงานเชื่อมต้องอาศัยข้อมูลและแนวทางจำนวนมาก ผู้ตรวจสอบ (inspector) ต้อง<strong>มีหรือเข้าถึง</strong>เอกสารอ้างอิงเหล่านี้ได้ คำสั่งลอย ๆ ว่า <em>“The welds must be good (แนวเชื่อมต้องดี)”</em> ไม่เพียงพอที่จะใช้ตัดสินคุณภาพแนวเชื่อม</p>
+    <p>หลายครั้ง inspector ถูกขอให้ประเมินแง่มุมอื่นของการผลิตนอกเหนือจากคุณภาพแนวเชื่อม สภาพของวัสดุต่าง ๆ ที่ใช้หรือโครงสร้างที่เชื่อมจะส่งผลต่อคุณภาพโดยรวม และโดยลำพัง inspector <strong>ไม่สามารถ</strong>ประเมินโครงสร้างที่เชื่อมได้หากไม่มีข้อมูลจากผู้ออกแบบ (designer) หรือวิศวกรงานเชื่อม (welding engineer) เกี่ยวกับคุณภาพที่ต้องการ รวมทั้งต้องรู้ว่าจะประเมิน <strong>เมื่อไร</strong> และ <strong>อย่างไร</strong></p>
+    <p>เพื่อตอบสนองความต้องการนี้ มีเอกสารจำนวนมากสำหรับ designer / welding engineer / inspector ที่ระบุว่าจะตรวจสอบ <strong>อะไร เมื่อไร ที่ไหน และอย่างไร</strong> เอกสารหลายฉบับยังรวม <strong>เกณฑ์ยอมรับ (acceptance criteria)</strong> ไว้ด้วย และมีหลายรูปแบบตามการใช้งานเฉพาะ — ได้แก่ drawings, codes, standards และ specifications</p>
+
+    <div class="note key">
+      <span class="lbl">ข้อมูลที่ต้องได้จากการ Review เอกสารก่อนเริ่มงาน <span class="fig">slide 4</span></span>
+      Inspector ต้องมีโอกาสศึกษาเอกสารที่เกี่ยวข้องทั้งหมด<strong>ก่อนงานเริ่ม</strong> เพื่อให้ทราบ:
+      <ul class="clean" style="margin-bottom:0;">
+        <li>ขนาดและรูปทรงของชิ้นงาน (part size &amp; geometry)</li>
+        <li>โลหะฐานและลวดเชื่อมที่ใช้ (base &amp; filler metals)</li>
+        <li>ข้อกำหนดจุดหยุดตรวจ (requirements for hold points)</li>
+        <li>รายละเอียดกระบวนการ (processing details) และกรรมวิธีที่ใช้ (processes to be used)</li>
+        <li>ข้อกำหนดการตรวจแบบไม่ทำลาย (specification for NDI)</li>
+        <li>ขอบเขตการตรวจ (extent of inspection)</li>
+        <li>เกณฑ์ยอมรับ/ปฏิเสธ (acceptance/rejection criteria)</li>
+        <li>ข้อกำหนดคุณสมบัติบุคลากร (qualification requirements for personnel)</li>
+        <li>การรับรอง procedure และ welder (procedure &amp; welder qualification)</li>
+        <li>ข้อกำหนดการควบคุมวัสดุ (materials control requirements)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section id="s2">
+    <div class="sec-head"><div class="sec-num">02</div>
+      <h2>เอกสารหลัก 4 ประเภท และลำดับชั้นการใช้งาน<span class="en">The Four Document Types &amp; Their Hierarchy</span></h2></div>
+    <p>เอกสารที่ inspector อาจใช้แบ่งเป็น 4 ประเภท: <strong>Drawings, Codes, Standards และ Specifications</strong></p>
+    <ul class="clean">
+      <li><strong>เอกสารสัญญา (contract documents) หรือใบสั่งซื้อ (purchase order)</strong> เป็นตัวบอกว่างานนี้ใช้เอกสารใด</li>
+      <li>หากระบุเอกสารมากกว่าหนึ่งตัว เจตนาคือให้ใช้ <strong>ร่วมกัน (in conjunction)</strong></li>
+      <li><strong>Job specification</strong> อาจมีข้อกำหนดเสริม (supplemental) ที่ <strong>เปลี่ยนแปลงบางส่วน</strong>ของ code หรือ standard ที่กำกับงานได้</li>
+    </ul>
+
+    <div class="note tip">
+      <span class="lbl">ข้อควรจำ — ลำดับความสำคัญ</span>
+      เมื่อ <strong>Job/Project Spec เข้มกว่า code</strong> ให้ยึด Job Spec — และจำว่าคำว่า “standard” เป็นคำที่กว้างที่สุด ทั้ง <em>code</em> และ <em>specification</em> ต่างก็เป็น standard ประเภทหนึ่ง
+    </div>
+
+    <div class="tbl-wrap">
+    <table>
+      <caption>สรุปลักษณะเด่นของเอกสารแต่ละประเภท</caption>
+      <thead><tr><th>ประเภท</th><th>นิยามสั้น</th><th>สถานะบังคับ</th><th class="code">ตัวอย่าง</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Drawing</strong><br>แบบงาน</td><td>อธิบายชิ้นงานเป็นภาพ ระบุขนาด ตำแหน่ง สัญลักษณ์งานเชื่อม</td><td>—</td><td class="code">Blueprint</td></tr>
+        <tr><td><strong>Code</strong><br>ประมวลข้อบังคับ</td><td>กลุ่มของกฎที่จัดเรียงเป็นระบบ มีสถานะทางกฎหมาย</td><td><span class="pill p-man">Mandatory</span></td><td class="code">AWS D1.1<br>ASME Sec IX</td></tr>
+        <tr><td><strong>Standard</strong><br>มาตรฐาน</td><td>สิ่งที่กำหนดขึ้นเพื่อใช้เป็นเกณฑ์เปรียบเทียบ/วัดผล (คำกว้างสุด ครอบ code &amp; spec)</td><td>ได้ทั้งสอง</td><td class="code">API 1104<br>SNT-TC-1A</td></tr>
+        <tr><td><strong>Specification</strong><br>ข้อกำหนด</td><td>รายละเอียดคุณสมบัติที่ต้องการของสิ่งของหรือการดำเนินงาน</td><td>ตามที่อ้างถึง</td><td class="code">AWS A5.1<br>ASTM A516</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section id="s3">
+    <div class="sec-head"><div class="sec-num">03</div>
+      <h2>DRAWINGS — แบบงาน<span class="en">Drawings, Dimensions, Tolerances &amp; Notes</span></h2></div>
+    <p>แบบงานอธิบายชิ้นส่วน/โครงสร้างเป็นรายละเอียดภาพกราฟิก Inspector ต้อง review ขนาด (dimensions), พิกัดเผื่อ (tolerances), หมายเหตุ (notes), รายละเอียดงานเชื่อม และเอกสารแนบ แบบช่วยให้เห็นขนาดและการประกอบของชิ้นงาน และช่วย<strong>ระบุปัญหาที่อาจเกิดระหว่างผลิต</strong></p>
+
+    <h3>หน้าที่ของขนาด (Dimensions) มี 2 อย่าง</h3>
+    <ul class="clean">
+      <li>ให้ขนาดที่จำเป็นในการ <strong>ผลิต</strong>ชิ้นส่วน (to fabricate)</li>
+      <li>บ่งบอก <strong>ตำแหน่ง</strong>ที่ชิ้นส่วนแต่ละชิ้นควรถูกวาง (location of components)</li>
+    </ul>
+
+    <h3>พิกัดความเผื่อ (Tolerances) — แสดงได้ 3 วิธี <span class="fig">Fig 5.1</span></h3>
+    <p>Tolerance คือ <strong>ปริมาณการเบี่ยงเบนรวมที่ยอมให้</strong>จากขนาดออกแบบ (design size)</p>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>วิธี</th><th>รูปแบบ</th><th class="code">ตัวอย่าง</th></tr></thead>
+      <tbody>
+        <tr><td>1) ระหว่างค่าขีดจำกัด</td><td>between limits</td><td class="code">1.377 / 1.373</td></tr>
+        <tr><td>2) ขนาดออกแบบ ± ค่าเผื่อ</td><td>design size ± tol</td><td class="code">1.375 ± .002</td></tr>
+        <tr><td>3) ให้ค่าเดียว อีกด้าน = ศูนย์</td><td>(-0.0 assumed)</td><td class="code">1.375 +.003 / -0</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="note tip">
+      <span class="lbl">ความหมายต่อ Inspector</span>
+      Tolerance ให้ “ช่องว่าง (latitude)” แก่ CWI ในการตัดสินยอมรับ/ปฏิเสธระหว่างการตรวจขนาดของแนวเชื่อมและชิ้นงานประกอบ (welds &amp; weldments)
+    </div>
+
+    <h3>หมายเหตุบนแบบ (Notes) — 3 ชนิด</h3>
+    <ul class="clean">
+      <li><strong>General Notes:</strong> ใช้กับทั้งแบบ มักวางเหนือหรือทางซ้ายของ title block ในแนวนอน <strong>ไม่</strong>ถูกอ้างในรายการวัสดุ และไม่ได้มาจากพื้นที่เฉพาะ หากมีข้อยกเว้นในแบบจะตามด้วยวลี <span class="mono">“Except As Shown”</span>, <span class="mono">“Except As Noted”</span> หรือ <span class="mono">“Unless Otherwise Specified”</span> โดยข้อยกเว้นจะแสดงเป็น local note</li>
+      <li><strong>Local (Specific) Notes:</strong> ใช้กับบางจุด/พื้นที่ ชี้ด้วยเส้น <strong>leader</strong> (ลูกศรหนาพร้อมเส้นอ้างอิง) อาจอ้างจาก field ของแบบหรือจากรายการวัสดุด้วยเลขหมายเหตุในรูป <strong>สามเหลี่ยมด้านเท่า (เรียกว่า “flag”)</strong></li>
+      <li><strong>Specifications (เป็น local note):</strong> ระบุวัสดุที่ต้องใช้ กรรมวิธีเชื่อม ชนิด/ขนาดอิเล็กโทรด และชนิด/ขนาดลวดเชื่อม วางใกล้ภาพที่อ้างถึงเฉพาะ หากเป็นข้อกำหนดทั่วไปอาจวางในช่องที่จัดไว้ ใน specifications package หรือในเอกสารสัญญา</li>
+    </ul>
+  </section>
+
+  <!-- 4 -->
+  <section id="s4">
+    <div class="sec-head"><div class="sec-num">04</div>
+      <h2>CODES — ประมวลข้อบังคับ<span class="en">Codes — Mandatory Legal Documents</span></h2></div>
+    <p><strong>นิยาม:</strong> code คือ “a body of laws (กลุ่มของกฎ) ของชาติ เมือง ฯลฯ ที่จัดเรียงอย่างเป็นระบบเพื่อให้ค้นหาง่าย” เมื่อสร้างโครงสร้างในเขตอำนาจของเมือง/รัฐ มักต้องเป็นไปตาม <strong>building code</strong> เนื่องจาก code ประกอบด้วยกฎที่มีสถานะทางกฎหมาย จึงถือเป็น <strong>ข้อบังคับ (mandatory) เสมอ</strong></p>
+    <p>ดังนั้นในเนื้อหา code จะพบคำว่า <span class="mono">“shall”</span> และ <span class="mono">“will”</span> code ระบุเงื่อนไขและข้อกำหนดของสิ่งที่เกี่ยวข้อง และมัก<strong>รวมคำอธิบายวิธีการตรวจสอบ</strong>ว่าบรรลุเงื่อนไข/ข้อกำหนดหรือไม่ด้วย</p>
+
+    <h3>องค์กรที่จัดทำและปรับปรุงเอกสาร <span class="fig">slide 10</span></h3>
+    <p>AWS · ASME · ANSI · API · ABS (American Bureau of Shipping) · DOT (Dept. of Transportation) · หน่วยทหาร (Army, Navy ฯลฯ) · หน่วยงานรัฐอื่น ๆ</p>
+
+    <div class="grid2">
+      <div class="card">
+        <h4>AWS Structural Welding Codes</h4>
+        <ul class="clean" style="margin:0;">
+          <li><span class="mono">D1.1</span> — Steel</li>
+          <li><span class="mono">D1.2</span> — Aluminum</li>
+          <li><span class="mono">D1.3</span> — Sheet Steel</li>
+          <li><span class="mono">D1.4</span> — Reinforcing Steel</li>
+          <li><span class="mono">D1.5</span> Bridge Welding Code</li>
+          <li><span class="mono">D9.1</span> Sheet Metal Welding Code</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>ASME Boiler &amp; Pressure Vessel Code — Sections I–XI</h4>
+        <ul class="clean" style="margin:0;font-size:14px;">
+          <li><strong>I</strong> Power Boilers</li>
+          <li><strong>II</strong> Materials</li>
+          <li><strong>III</strong> Subsec. NCA — Nuclear (Div 1&amp;2)</li>
+          <li><strong>IV</strong> Heating Boilers</li>
+          <li><strong>V</strong> Nondestructive Examination</li>
+          <li><strong>VI</strong> Care/Operation of Heating Boilers</li>
+          <li><strong>VII</strong> Care of Power Boilers</li>
+          <li><strong>VIII</strong> Pressure Vessels (Div 1, 2, 3)</li>
+          <li><strong>IX</strong> Welding &amp; Brazing Qualifications</li>
+          <li><strong>X</strong> Fiber-Reinforced Plastic Vessels</li>
+          <li><strong>XI</strong> Inservice Insp. Nuclear Components</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note tip">
+      <span class="lbl">จุดออกสอบบ่อย</span>
+      <strong>ASME Section V = NDE</strong> และ <strong>Section IX = Welding &amp; Brazing Qualifications</strong> — สอง section นี้ inspector ใช้บ่อยที่สุด จำให้แม่น
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section id="s5">
+    <div class="sec-head"><div class="sec-num">05</div>
+      <h2>STANDARDS — มาตรฐาน<span class="en">Standards — Mandatory vs Nonmandatory</span></h2></div>
+    <p><strong>นิยาม:</strong> standard คือ “สิ่งที่กำหนดขึ้นเพื่อใช้เป็นกฎหรือเกณฑ์เปรียบเทียบในการวัด/ตัดสิน ความจุ ปริมาณ เนื้อหา ขอบเขต มูลค่า คุณภาพ ฯลฯ”</p>
+    <p>เอกสารที่จัดเป็น standard ได้แก่ procedures, recommended practices, กลุ่มสัญลักษณ์กราฟิก (graphic symbols), การจัดประเภท (classifications) และนิยามศัพท์ (definitions of terms) — คำว่า standard ยังครอบคลุมถึง <strong>codes และ specifications</strong> ด้วย</p>
+
+    <div class="grid2">
+      <div class="card">
+        <h4><span class="pill p-man">Mandatory</span> มาตรฐานบังคับ</h4>
+        <p style="margin:0;">เป็นข้อกำหนด <strong>เด็ดขาด (absolute requirement)</strong> แม่นยำ ชัดเจน เหมาะนำไปเป็นส่วนหนึ่งของกฎหมาย/ระเบียบ — inspector ต้องตัดสินตามเนื้อหานี้ ใช้คำ <span class="mono">shall / will</span> · <strong>Code คือตัวอย่างของ mandatory standard</strong> เพราะมีสถานะทางกฎหมาย</p>
+      </div>
+      <div class="card">
+        <h4><span class="pill p-non">Nonmandatory</span> มาตรฐานไม่บังคับ</h4>
+        <p style="margin:0;">ให้ข้อมูลสำคัญแต่ไม่บังคับ เช่น <em>recommended practice</em> ไม่บังคับเพราะอาจมีวิธีอื่นที่บรรลุเป้าหมายได้ ใช้คำ <span class="mono">should / could</span> เป็นแนวทาง (guideline) — ไม่ตรงตามแนวทางไม่ได้แปลว่าปฏิเสธทันที แต่ <strong>ยังเป็นข้อมูลสำคัญที่ไม่ควรมองข้าม</strong> และใช้เป็น <strong>ฐานในการพัฒนาเอกสารบังคับ</strong>ได้</p>
+      </div>
+    </div>
+
+    <div class="note key">
+      <span class="lbl">ตัวอย่างสำคัญ: SNT-TC-1A <span class="fig">slide 14–15</span></span>
+      <strong>ASNT Recommended Practice No. SNT-TC-1A</strong> เป็น <em>nonmandatory standard</em> ที่ ASNT จัดทำ “เพื่อวางแนวทางการรับรองคุณสมบัติและการรับรองบุคลากร NDT (qualification and certification of NDT personnel)”
+    </div>
+
+    <h3>มาตรฐานระดับชาติ &amp; ANSI</h3>
+    <p>มาตรฐานระดับชาติเกิดจากกระบวนการลงคะแนนและทบทวนอย่างละเอียด พัฒนาตามกฎที่ <strong>ANSI</strong> กำหนด มาตรฐานจากองค์กรเทคนิคเช่น AWS และ ASME จะถูก ANSI ทบทวน เมื่อรับรองแล้วจะมีรหัสของทั้งสององค์กร เช่น <span class="mono">ANSI/ASME B31.1</span>, ASME Sec IX, <span class="mono">ANSI/AWS D1.1</span> (Structural Welding Code-Steel)</p>
+
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>มาตรฐาน</th><th class="code">รหัส</th><th>ขอบเขตการใช้งาน</th></tr></thead>
+      <tbody>
+        <tr><td>API Standard</td><td class="code">API 1104</td><td>“Standard for Welding Pipelines and Related Facilities” — การเชื่อมท่อส่งข้ามประเทศ (cross-country pipeline) และอุปกรณ์ในการขนส่ง/จัดเก็บผลิตภัณฑ์ปิโตรเลียม</td></tr>
+        <tr><td>ASTM</td><td class="code">ASTM</td><td>American Society for Testing and Materials — ผลิต spec วัสดุจำนวนมาก ทั้งโลหะและอโลหะ หลายอุตสาหกรรม รวมถึง<strong>วิธีการทดสอบ/ประเมินวัสดุ</strong> เป็นที่ยอมรับทั้งฝ่ายผู้ซื้อและผู้ขาย</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section id="s6">
+    <div class="sec-head"><div class="sec-num">06</div>
+      <h2>SPECIFICATIONS — ข้อกำหนด<span class="en">Specifications, ANSI &amp; ISO</span></h2></div>
+    <p><strong>นิยาม:</strong> specification คือ “คำอธิบายรายละเอียดของส่วนต่าง ๆ ของสิ่งทั้งหมด — การระบุคุณสมบัติที่ต้องการ เช่น ขนาด คุณภาพ สมรรถนะ เงื่อนไข ฯลฯ” เป็นการลิสต์คุณสมบัติที่ต้องการของสิ่งของหรือการดำเนินงาน และอาจมี<strong>คำอธิบายวิธีวัด</strong>ด้วย</p>
+    <p><strong>In-house / company specification:</strong> บริษัทมักพัฒนา spec ของตน อธิบายคุณสมบัติของวัสดุหรือกระบวนการ ใช้ภายในหรือส่งให้ supplier เพื่อระบุสิ่งที่ต้องการซื้ออย่างชัดเจน เมื่อข้อกำหนดอยู่ในรูปลายลักษณ์อักษร จะมั่นใจได้มากขึ้นว่าสินค้า/บริการตรงตามที่ต้องการ — ทั้งฝ่ายวิศวกรรมและจัดซื้อพึ่งพา spec อย่างมาก</p>
+
+    <h3>AWS Specifications</h3>
+    <ul class="clean">
+      <li><strong>A5.XX series</strong> (<span class="mono">A5.1–A5.31</span>): ข้อกำหนดลวดเชื่อม/อิเล็กโทรดและวัสดุสิ้นเปลือง (consumables)</li>
+      <li><strong><span class="mono">A5.01</span></strong> Filler Metal Procurement Guidelines: ขั้นตอนการสั่งซื้อลวดเชื่อม</li>
+    </ul>
+    <div class="tbl-wrap">
+    <table>
+      <caption>AWS D14.X — ข้อกำหนดการเชื่อมอุปกรณ์เฉพาะ <span class="fig">slide 22</span></caption>
+      <thead><tr><th class="code">รหัส</th><th>หัวข้อ</th></tr></thead>
+      <tbody>
+        <tr><td class="code">D14.1</td><td>Welding Industrial and Mill Cranes (เครนอุตสาหกรรม)</td></tr>
+        <tr><td class="code">D14.2</td><td>Metal Cutting Machine Tool Weldments</td></tr>
+        <tr><td class="code">D14.3</td><td>Welding Earthmoving and Construction Equipment</td></tr>
+        <tr><td class="code">D14.4</td><td>Classification &amp; Application of Welded Joints for Machinery</td></tr>
+        <tr><td class="code">D14.5</td><td>Welding Presses and Press Components</td></tr>
+        <tr><td class="code">D14.6</td><td>Rotating Elements of Equipment</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>ANSI &amp; ISO</h3>
+    <div class="grid2">
+      <div class="card">
+        <h4>ANSI</h4>
+        <p style="margin:0;">องค์กรเอกชนที่<strong>ประสานงาน</strong>มาตรฐานระดับชาติเพื่อใช้ในสหรัฐฯ — <strong>ANSI ไม่ได้จัดทำมาตรฐานเอง</strong> แต่ตั้ง “national interest review groups” (ประกอบด้วยผู้แทนจากหลายองค์กรที่เกี่ยวข้องกับขอบเขตของเอกสารนั้น) เพื่อพิจารณาว่ามาตรฐานที่เสนอเป็นประโยชน์ต่อสาธารณะหรือไม่ หากได้ฉันทามติอาจรับเป็น American National Standard · <strong>การรับรองโดย ANSI ไม่ได้ทำให้กลายเป็นข้อบังคับโดยตัวมันเอง</strong></p>
+      </div>
+      <div class="card">
+        <h4>ISO</h4>
+        <p style="margin:0;">International Organization for Standardization — เป้าหมายเพื่อมาตรฐานสากลในการค้าและบริการระหว่างประเทศ ประกอบด้วยหน่วยงานมาตรฐานจาก<strong>กว่า 80 ประเทศ</strong> มีมาตรฐานกว่า <strong>4,000 ฉบับ</strong> · <strong>ANSI เป็นผู้แทนสหรัฐฯ ใน ISO</strong> และมาตรฐาน ISO หาได้จาก ANSI</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section id="s7">
+    <div class="sec-head"><div class="sec-num">07</div>
+      <h2>การควบคุมวัสดุ<span class="en">Control of Materials — MTR &amp; Traceability</span></h2></div>
+    <p>การระบุและการสอบกลับวัสดุ (identification &amp; traceability) เป็นแง่มุมสำคัญของการผลิต โดยเฉพาะงาน <strong>pressure vessel และงานนิวเคลียร์</strong> inspector บางคนอาจต้องช่วยในโปรแกรมควบคุมวัสดุเป็นส่วนหนึ่งของหน้าที่ วัสดุมักสั่งซื้อโดยกำหนดให้เป็นไปตามมาตรฐาน/spec หนึ่ง ๆ และ supplier ต้องส่งเอกสารพิสูจน์</p>
+
+    <div class="note key">
+      <span class="lbl">MTR / MTC <span class="fig">slide 25–26, Fig 5.9</span></span>
+      <strong>MTR</strong> = Material (Mill) Test Report · <strong>MTC</strong> = Material (Mill) Test Certificate — มักเป็นเอกสารรับรอง (notarized) จากผู้ผลิต แจกแจงสมบัติทางเคมีและกายภาพ โดยค่าระบุเป็น:
+      <ul class="dash" style="margin-bottom:0;">
+        <li><strong>Typical</strong> = ขีดจำกัดตามที่ spec กำหนด</li>
+        <li><strong>Actual</strong> = สมบัติที่ <strong>วัดจริง</strong> และระบุเฉพาะของ plate/pipe/bar/shape/filler metal นั้น (ของ heat/lot นั้น)</li>
+      </ul>
+    </div>
+    <p>วัสดุจะถูกระบุชนิด เกรด <strong>heat number</strong> ฯลฯ ด้วยการพ่นสี สเตนซิล หรือทำเครื่องหมายในตำแหน่งที่เห็นชัด — Inspector ต้องเทียบเครื่องหมายบนวัสดุกับ MTR เพื่อยืนยันว่าเอกสารถูกต้องและวัสดุตรงกับที่สั่ง <strong>เป้าหมาย: สอบกลับชิ้นวัสดุไปจนถึง MTR และผู้ผลิตได้</strong> งานบางประเภทไม่ได้บังคับ แต่ <strong>อุตสาหกรรมนิวเคลียร์/อากาศยานให้ความสำคัญสูงมาก</strong></p>
+    <p style="font-size:15px;">บทบาทของ inspector ขึ้นกับนโยบายบริษัท อาจ <strong>review เอกสารเอง</strong> หรือเพียงตรวจว่ามีผู้อื่นทำแล้ว อาจรับผิดชอบทั้งระบบหรือเฉพาะส่วน เช่น การระบุวัสดุสำหรับ procedure qualification</p>
+
+    <div class="note tip">
+      <span class="lbl">คุณลักษณะของระบบควบคุมที่ดี</span>
+      ต้อง <strong>เรียบง่ายที่สุด</strong> (ถ้าซับซ้อนเกินไปจะไม่มีคนทำตาม → สูญเสียการควบคุม) ระบบง่ายที่ทุกคนเข้าใจมีโอกาสได้ผลดีที่สุด และต้องมี <strong>checks &amp; balances</strong> เพื่อกันไม่ให้ระบบล่มและสูญเสีย traceability
+    </div>
+
+    <h3>4 วิธีรักษาการสอบกลับวัสดุ (Traceability Methods)</h3>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>วิธี</th><th>หลักการ</th><th>ข้อควรระวัง / หมายเหตุ</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1) Segregation</strong><br>การแยกเก็บ</td><td>เก็บวัสดุแต่ละชนิดแยกกัน เหมาะเมื่อมีวัสดุเพียง 2–3 ชนิด</td><td>ใช้แร็คที่ทำเครื่องหมายไว้ หรือแยกพื้นที่จัดเก็บ</td></tr>
+        <tr><td><strong>2) Color Coding</strong><br>รหัสสี</td><td>กำหนดสีให้แต่ละชนิด/เกรด ทำเครื่องหมายเมื่อรับวัสดุ ช่วยระบุระหว่างผลิต</td><td>ระวัง <strong>สีซีด (color fastness)</strong> จากแดด/อากาศ → อาจเกิดความผิดพลาดร้ายแรง · สารทำเครื่องหมายต้องไม่เป็นอันตราย: <strong>คลอไรด์สูง</strong> ทำลายสเตนเลส austenitic / <strong>ซัลเฟอร์สูง</strong> ทำลายโลหะผสมนิกเกิลสูง</td></tr>
+        <tr><td><strong>3) Alphanumeric Code</strong><br>รหัสตัวอักษร-ตัวเลข</td><td>กำหนดรหัสสั้น (A1, A2, A3…D1, D2) แทนข้อมูลยาว (type/grade/size/heat/lot) แล้วบันทึกในใบ log</td><td>รหัสสั้นถ่ายโอนได้ถูกต้องกว่ารหัสยาวที่ซับซ้อน</td></tr>
+        <tr><td><strong>4) Bar Code</strong></td><td>ใช้แท่งบาร์โค้ดความกว้างต่างกัน สแกนแปลงเป็น type/grade/ส่วนผสมเคมี ทำงานอัตโนมัติได้ คุมทั้งวัสดุและสต๊อก</td><td>มีประสิทธิภาพสูง กำลังเป็นที่นิยมในหลายอุตสาหกรรม</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="note tip">
+      <span class="lbl">หลักการทำเครื่องหมาย (Marking) <span class="fig">slide 33</span></span>
+      <ul class="dash" style="margin-bottom:0;">
+        <li>เครื่องหมายต้องชัดเจน หากชิ้นใหญ่ควรทำหลายตำแหน่ง</li>
+        <li><strong>ขั้นต่ำ:</strong> ทำที่ <strong>มุมทแยงตรงข้ามของแผ่นเหล็ก</strong> และ <strong>ปลายทั้งสองของท่อ/เหล็กรูปพรรณ/เหล็กเส้น</strong></li>
+        <li>ถ้าตัดวัสดุครึ่งหนึ่ง เครื่องหมายต้องคงอยู่ทั้งสองชิ้น หากตัดต่อ ต้อง<strong>ถ่ายโอนเครื่องหมายไปทุกชิ้น รวมถึงเศษ (drop)</strong> ที่เก็บกลับ</li>
+        <li>ผู้ผลิตท่อหลายรายพิมพ์ขนาดท่อ/spec/heat number ตามความยาวท่อทุก ๆ <strong>3–6 ฟุต</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section id="s8">
+    <div class="sec-head"><div class="sec-num">08</div>
+      <h2>การระบุชนิดโลหะผสม &amp; ระบบ UNS<span class="en">Alloy Identification &amp; Unified Numbering System</span></h2></div>
+    <p>ระบบระบุโลหะผสมเดิมพัฒนาโดยสมาคมอุตสาหกรรม เช่น <strong>SAE</strong> (Society of Automotive Engineers), <strong>AISI</strong> (American Iron and Steel Institute), <strong>CDA</strong> (Copper Development Association) ต่างคนต่างทำ โดยไม่ค่อยคำนึงถึงอุตสาหกรรมอื่น ทำให้รหัส<strong>ซ้ำซ้อน</strong>หรือใช้เลขเดียวกันกับโลหะคนละชนิด เกิดความสับสนและความผิดพลาดในการใช้งาน</p>
+
+    <div class="note key">
+      <span class="lbl">UNS — Unified Numbering System (พัฒนาปี 1974) <span class="fig">Fig 5.10</span></span>
+      สร้างขึ้นเพื่อ<strong>เชื่อมโยงระบบเลขของหลายองค์กรเข้าด้วยกัน</strong> หลีกเลี่ยงการมีหลายเลขสำหรับวัสดุเดียว หรือเลขเดียวสำหรับวัสดุต่างชนิด ช่วยการ indexing / record keeping / retrieval / cross-referencing · <strong>UNS เป็นเพียงการระบุเอกลักษณ์ (identification) เท่านั้น — ไม่ใช่ specification เรื่องรูปทรง/สภาพ/คุณภาพ</strong>
+    </div>
+    <p style="font-size:14.5px;"><strong>ตัวอย่าง cross-reference:</strong> <span class="mono">AISI 1020 = UNS G10200</span> (carbon steel) · <span class="mono">CDA C36000 = UNS C36000</span> (free-cutting brass)</p>
+
+    <div class="grid2">
+      <div class="card">
+        <h4>UNS — Primary Series <span class="fig">slide 37–38</span></h4>
+        <ul class="clean" style="margin:0;font-size:13.5px;">
+          <li><span class="mono">A</span> อะลูมิเนียม · <span class="mono">C</span> ทองแดง</li>
+          <li><span class="mono">E</span> rare earth · <span class="mono">F</span> เหล็กหล่อ</li>
+          <li><span class="mono">G</span> carbon/alloy steel (AISI/SAE)</li>
+          <li><span class="mono">H</span> H-steels · <span class="mono">J</span> cast steel</li>
+          <li><span class="mono">K</span> misc. steel/ferrous · <span class="mono">L</span> low-melting</li>
+          <li><span class="mono">M</span> misc. nonferrous · <span class="mono">N</span> นิกเกิล</li>
+          <li><span class="mono">P</span> โลหะมีค่า · <span class="mono">R</span> reactive/refractory</li>
+          <li><span class="mono">S</span> สเตนเลส/ทนความร้อน/superalloy</li>
+          <li><span class="mono">T</span> tool steel · <span class="mono">W</span> ลวดเชื่อม · <span class="mono">Z</span> สังกะสี</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>UNS — Secondary Series (W = ลวดเชื่อม) <span class="fig">slide 39</span></h4>
+        <ul class="clean" style="margin:0;font-size:13.5px;">
+          <li><span class="mono">W0xxxx</span> carbon steel</li>
+          <li><span class="mono">W1xxxx</span> Mn-Mo alloy</li>
+          <li><span class="mono">W2xxxx</span> Ni steel</li>
+          <li><span class="mono">W3xxxx</span> austenitic stainless</li>
+          <li><span class="mono">W4xxxx</span> ferritic stainless</li>
+          <li><span class="mono">W5xxxx</span> chromium low-alloy</li>
+          <li><span class="mono">W6xxxx</span> copper alloy</li>
+          <li><span class="mono">W7xxxx</span> surfacing alloy</li>
+          <li><span class="mono">W8xxxx</span> Ni alloy</li>
+        </ul>
+      </div>
+    </div>
+    <p style="font-size:14px;color:var(--slate);"><strong>องค์กรกำหนดเลข UNS</strong> <span class="fig">Fig 5.13</span>: AA (Aluminum Assoc.) · ASTM · AWS · CDA · SAE · ZI (Zinc Institute)</p>
+  </section>
+
+  <!-- 9 -->
+  <section id="s9">
+    <div class="sec-head"><div class="sec-num">09</div>
+      <h2>โครงสร้างของ Material Specification<span class="en">Anatomy of a Steel / Filler Metal Spec</span></h2></div>
+    <p>Inspector มักต้องเทียบสมบัติวัสดุ <strong>จริง</strong> กับข้อกำหนดใน material spec ที่ระบุ (ASTM พัฒนา spec วัสดุไว้มากมาย และ spec โลหะมักมีโครงสร้างข้อมูลคล้ายกัน) หัวข้อทั่วไปใน <strong>Typical Steel Specification</strong>:</p>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>หัวข้อใน Spec</th><th>เนื้อหา</th></tr></thead>
+      <tbody>
+        <tr><td>Applicable Documents</td><td>เอกสารที่เกี่ยวข้องที่อ้างถึง</td></tr>
+        <tr><td>General Requirements for Delivery</td><td>ข้อกำหนดทั่วไปในการส่งมอบ</td></tr>
+        <tr><td>Process</td><td>วิธีผลิตที่ได้รับอนุมัติ</td></tr>
+        <tr><td>Heat Treatment</td><td>รายละเอียดการอบชุบ (สำหรับโลหะผสมที่ต้องอบชุบ)</td></tr>
+        <tr><td>Chemical Requirements</td><td>อ้างตารางส่วนผสมเคมี — <strong>มักมีหลายเกรด แต่ละเกรดมีองค์ประกอบต่างกัน</strong></td></tr>
+        <tr><td>Tensile Requirements</td><td>อ้างตารางค่าแรงดึง — มัก<strong>ต่างกันตามช่วงความหนา</strong></td></tr>
+        <tr><td>Brinell Hardness</td><td>ขอบเขตและข้อกำหนดการทดสอบความแข็ง (กรณีต้องทดสอบ)</td></tr>
+        <tr><td>Test Specimens</td><td>ตำแหน่ง การเตรียม และการปฏิบัติต่อชิ้นทดสอบ</td></tr>
+        <tr><td>Number of Tests</td><td>จำนวนชิ้นทดสอบที่ต้องใช้แสดงความสอดคล้อง</td></tr>
+        <tr><td>Retest</td><td>ขั้นตอนเมื่อชิ้นทดสอบไม่ผ่าน</td></tr>
+        <tr><td>Marking</td><td>วิธีระบุเครื่องหมายวัสดุ</td></tr>
+        <tr><td>Supplemental Requirements</td><td>ข้อกำหนดเพิ่มของผู้ซื้อ — <strong>ไม่ถือเป็นข้อกำหนด เว้นแต่ผู้ซื้อระบุ</strong></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="font-size:15px;"><strong>Typical Filler Metal Specification:</strong> Inspector อาจต้อง review สมบัติลวดเชื่อมเพื่อตรวจความสอดคล้องกับ spec ที่เกี่ยวข้อง (เช่น ชุด AWS A5.X)</p>
+  </section>
+
+  <!-- 10 -->
+  <section id="s10">
+    <div class="sec-head"><div class="sec-num">10</div>
+      <h2>ภาพรวมการรับรองคุณสมบัติ (Procedures &amp; Welders)<span class="en">Qualification — Overview &amp; Inspector's Role</span></h2></div>
+    <p>การรับรอง procedure และ welder เป็น<strong>ขั้นเตรียมการที่สำคัญที่สุดขั้นหนึ่ง</strong>ของทุกโครงการเชื่อมขนาดใหญ่ ทั้งในโรงงานและภาคสนาม การเริ่มงานโดยไม่มี procedure และบุคลากรที่พิสูจน์แล้ว อาจทำให้เกิด<strong>อัตราของเสียสูง</strong>จากข้อบกพร่องที่ไม่คาดคิดในเทคนิค วัสดุ หรือทักษะช่าง</p>
+
+    <div class="note tip">
+      <span class="lbl">หลักเศรษฐศาสตร์ของการ Qualify</span>
+      Fabricator ที่ฉลาดรู้ว่าการ qualify จริง ๆ แล้ว <strong>ประหยัดต้นทุน</strong> — “หาข้อบกพร่องตอนทดสอบ ถูกกว่าหาตอนผลิตจริง” เพราะลดของเสียและงานล่าช้า
+    </div>
+
+    <h3>ความรับผิดชอบ &amp; บทบาทของ Inspector</h3>
+    <ul class="clean">
+      <li><strong>ภาระความรับผิดชอบในการ qualify อยู่ที่ fabricator/contractor</strong> — welding qualification คือคำรับรองของบริษัทว่าได้ทดสอบ procedure และบุคลากรตามรหัส/spec แล้วและยอมรับได้</li>
+      <li>บาง code กำหนดให้ inspector <strong>เป็นพยาน (witness)</strong> การเชื่อมและทดสอบ qualification จริง</li>
+      <li>Inspector อาจมีส่วนด้าน <strong>document review</strong> — ตรวจ procedure form และ welder qualification form ว่าตรงกับ code และ job spec หรือไม่ (จุดบกพร่องหลายอย่างตรวจพบและแก้ได้ก่อนเชื่อมถ้า review ดี)</li>
+      <li>code ส่วนใหญ่ให้อำนาจ inspector <strong>สั่งให้ช่างเชื่อม requalify</strong> ได้ หากยังผลิตงานต่ำกว่ามาตรฐาน</li>
+    </ul>
+
+    <div class="note key">
+      <span class="lbl">ครอบคลุมถึง Brazing ด้วย</span>
+      คำว่า “welding” ในการรับรองไม่ได้หมายถึงเฉพาะแนวเชื่อม — <strong>การประสาน (brazing) ก็ต้องมี procedure และบุคลากรที่ qualified</strong> เช่นกัน เทคนิคการ qualify brazing อยู่ใน <strong>ASME Section IX</strong> · แต่ละรหัสหลัก (AWS D1.1, ASME IX, API 1104) จัดการเรื่องนี้<strong>ต่างกันเล็กน้อย</strong> ให้อ้างอิงรหัสที่เกี่ยวข้องเสมอ
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section id="s11">
+    <div class="sec-head"><div class="sec-num">11</div>
+      <h2>การรับรองกรรมวิธีเชื่อม (Procedure Qualification)<span class="en">Qualification of Welding Procedures</span></h2></div>
+    <p><strong>ขั้นแรกสุด</strong>คือการพัฒนา welding procedure และทดสอบภายใน procedure qualification ขั้นนี้ต้อง <strong>มาก่อน</strong>ทั้ง welder qualification และการผลิตจริง เพราะเป็นตัวกำหนดว่าเทคนิคและวัสดุ <strong>เข้ากันได้</strong> หรือไม่</p>
+
+    <h3>Procedure Qualification รับรองความเข้ากันได้ของ 4 อย่าง</h3>
+    <ol class="num">
+      <li>โลหะฐาน (base metal)</li>
+      <li>ลวดเชื่อม/วัสดุประสาน (weld/braze filler metal)</li>
+      <li>กรรมวิธี (process)</li>
+      <li>เทคนิค (techniques)</li>
+    </ol>
+    <div class="note warnbox">
+      <span class="lbl">จุดที่มักสับสน</span>
+      Procedure qualification <strong>ไม่ได้มุ่งตัดสินทักษะช่างเชื่อม</strong> (แม้ช่างที่เชื่อมชิ้นทดสอบจะถือว่า qualified โดยอัตโนมัติในหลาย code) — การตัดสินทักษะเป็นเรื่องของ <em>Welder Qualification</em>
+    </div>
+
+    <h3>3 แนวทางในการรับรอง Procedure <span class="fig">slide 48</span></h3>
+    <div class="grid3">
+      <div class="card">
+        <span class="tag">วิธีที่ 1</span>
+        <h4>Prequalified Procedures</h4>
+        <p style="margin:0;font-size:14.5px;">ใช้ระบบของ <strong>AWS D1.1</strong> — บาง procedure ถือว่าได้รับการรับรองล่วงหน้า <strong>ไม่ต้องทดสอบจริง</strong> ตราบที่พารามิเตอร์อยู่ในขอบเขตที่กำหนด</p>
+      </div>
+      <div class="card">
+        <span class="tag">วิธีที่ 2</span>
+        <h4>Actual Qualification Testing</h4>
+        <p style="margin:0;font-size:14.5px;">เชื่อม test coupon จริงแล้วตัดชิ้นทดสอบไป<strong>ทดสอบแบบทำลาย</strong> — ใช้โดย <strong>ASME Sec IX</strong> และ <strong>API 1104</strong> (ในรูปแบบที่ดัดแปลงต่างกัน)</p>
+      </div>
+      <div class="card">
+        <span class="tag">วิธีที่ 3</span>
+        <h4>Mock-up Tests</h4>
+        <p style="margin:0;font-size:14.5px;">สำหรับงานเฉพาะ/ซับซ้อน เช่นมี <strong>restraint สูง</strong> หรือ <strong>รอยต่อเข้าถึงยาก</strong> ที่ standard test ประเมินไม่ได้ — อาจใช้เดี่ยวหรือ<strong>เสริม</strong>วิธีอื่น</p>
+      </div>
+    </div>
+
+    <h3>วิธีที่ 1 — ระบบ Prequalified ของ AWS D1.1 (ละเอียด)</h3>
+    <p>D1.1 ลิสต์ กรรมวิธี โลหะฐาน ความหนา รูปแบบรอยต่อ และเทคนิค ที่เมื่อใช้<strong>ในชุดผสมที่กำหนด</strong>จะถือว่า prequalified</p>
+    <h4 class="inl">กรรมวิธีที่ prequalified — 4 กระบวนการ</h4>
+    <p><span class="mono">SMAW</span> (shielded metal arc) · <span class="mono">SAW</span> (submerged arc) · <span class="mono">FCAW</span> (flux cored arc) · <span class="mono">GMAW</span> (gas metal arc) <strong>ยกเว้น short-circuiting transfer (GMAW-S)</strong></p>
+    <p style="font-size:14.5px;color:var(--slate);">หมายเหตุ: ไม่ได้แปลว่าใช้ได้แค่ 4 กระบวนการนี้ — กระบวนการอื่นใช้ได้แต่ <strong>ต้องทดสอบ qualification จริง</strong></p>
+
+    <h4 class="inl">โลหะฐาน (Base Metals)</h4>
+    <ul class="dash">
+      <li>มีโลหะฐานจำนวนมากที่ยอมรับโดยไม่ต้อง qualify</li>
+      <li>code <strong>แยกความแตกต่างระหว่าง อาคาร (buildings), สะพาน (bridges), และโครงสร้างท่อ (tubular)</strong> — ดูได้ใน Sections 8, 9, 10 ตามลำดับ</li>
+      <li>โลหะที่ prequalified สำหรับอาคาร <strong>ไม่จำเป็นต้อง</strong>ยอมรับสำหรับงานสะพาน · รวมแล้วมี <strong>มากกว่า 30 ชนิด</strong>ที่ยอมรับในโครงสร้างอย่างน้อยหนึ่งประเภท</li>
+    </ul>
+
+    <h4 class="inl">ความหนา (Thickness)</h4>
+    <p>ความหนาส่งผลต่อประสิทธิภาพของ procedure จึงมีขีดจำกัดช่วงความหนาในแต่ละรอยต่อ · <strong>AWS D1.1 จำกัดเฉพาะเหล็กหนา ≥ <span class="mono">1/8"</span></strong> · หากเงื่อนไขทำให้หลุดขอบเขต ไม่ได้แปลว่าใช้ไม่ได้ — เพียงต้องทำ qualification test</p>
+
+    <div class="note key">
+      <span class="lbl">การอ่านตาราง Prequalified Joint <span class="fig">Fig 5.14</span></span>
+      ตัวอย่าง: รอยต่อชน V เดี่ยว เชื่อมด้านเดียว มี steel backing ที่ราก · ข้อมูลในตารางต่างกันตาม process/thickness/position · สำหรับ <strong>SMAW</strong> มี 3 ชุดผสม root opening–groove angle:
+      <ul class="dash" style="margin-bottom:0;">
+        <li>root <span class="mono">1/4"</span> – มุม <span class="mono">45°</span></li>
+        <li>root <span class="mono">3/8"</span> – มุม <span class="mono">30°</span></li>
+        <li>root <span class="mono">1/2"</span> – มุม <span class="mono">20°</span></li>
+      </ul>
+    </div>
+
+    <h4 class="inl">As Detailed vs As Fit-up (สำคัญมาก)</h4>
+    <div class="grid2">
+      <div class="card">
+        <h4>As Detailed</h4>
+        <p style="margin:0;font-size:14.5px;">พิกัดที่เกี่ยวกับ <strong>อิสระของผู้ออกแบบ</strong>ในการกำหนดมิติบนแบบ</p>
+      </div>
+      <div class="card">
+        <h4>As Fit-up</h4>
+        <p style="margin:0;font-size:14.5px;">พิกัดความผันแปรที่ยอมให้<strong>ระหว่างการประกอบจริง</strong> — <strong>Inspector ใช้พิกัด As Fit-up นี้ตรวจ fit-up ในงานผลิต</strong></p>
+      </div>
+    </div>
+    <p style="font-size:14.5px;">ในตารางยังมีคอลัมน์ <strong>ตำแหน่ง</strong>ที่รอยต่อนั้น prequalified, คอลัมน์ว่า <strong>FCAW ต้องใช้ gas shielding หรือไม่</strong>, และคอลัมน์ <strong>หมายเหตุ (notes)</strong> สุดท้าย ซึ่งอาจวางข้อจำกัดเพิ่มเติม — ต้องอ่านเสมอ</p>
+
+    <h4 class="inl">Sections 3 &amp; 4 — Workmanship &amp; Technique</h4>
+    <p>การตัดสินขั้นสุดท้ายว่า procedure prequalified หรือไม่ ทำหลังทบทวน Section 3 (<strong>Workmanship</strong> — เกณฑ์คุณภาพการเตรียมและการทำแนวเชื่อม) และ Section 4 (<strong>Technique</strong> — วิธีบรรลุคุณภาพ และข้อกำหนดเฉพาะของแต่ละกระบวนการ รวม <strong>essential variables</strong>)</p>
+    <div class="note tip">
+      <span class="lbl">Essential Variables คืออะไร</span>
+      คือ ลักษณะของกระบวนการเชื่อมที่หาก <strong>เปลี่ยนเกินขีดจำกัด</strong> ต้องจัดทำ procedure ใหม่ (เพราะถ้าผันแปรมาก แนวเชื่อมอาจไม่เป็นที่ยอมรับ) มีรายการแยกตามแต่ละกระบวนการ · หากลักษณะใดทำให้ procedure ไม่ prequalified สามารถ qualify ได้ด้วยการทำ test weld + destructive test
+    </div>
+    <div class="note warnbox">
+      <span class="lbl">ข้อแตกต่างสำคัญของ AWS</span>
+      สำหรับ AWS — procedure ต้อง qualify <strong>แยกแต่ละตำแหน่ง</strong>ที่จะเชื่อมผลิต (รายละเอียดใน Section 5 ของ D1.1)
+    </div>
+
+    <h3>วิธีที่ 2 — Actual Testing (ASME &amp; API)</h3>
+    <ul class="clean">
+      <li><strong>ASME Section IX</strong> (Welding &amp; Brazing Qualifications): ครอบคลุมทั้ง welding และ brazing สำหรับ pressure vessel และ piping</li>
+      <li><strong>API 1104</strong>: ใช้โดยอุตสาหกรรมท่อข้ามประเทศ สำหรับ qualify/ตรวจ procedure และบุคลากร</li>
+      <li>ทั้งสองนิยาม <strong>essential variables</strong> ที่กำหนดขอบเขตของ procedure — เมื่อเกินขีดจำกัดต้องทำ procedure ใหม่ · รวม กระบวนการ, พารามิเตอร์, ชนิด/ความหนาโลหะฐาน, ชนิด/ขนาดลวดเชื่อม, เทคนิค</li>
+    </ul>
+
+    <div class="note key">
+      <span class="lbl">WPS &amp; PQR (ระบบ ASME) — ต้องจำให้แม่น</span>
+      <strong>WPS</strong> (Welding Procedure Specification) = ระบุ <em>ช่วง (ranges)</em> ของ essential variables ทั้งหมด · เนื่องจากช่วงอาจเกินขีดจำกัด อาจต้องทดสอบหลายครั้งเพื่อครอบคลุมเต็มที่ · <strong>PQR</strong> (Procedure Qualification Record) = บันทึก <em>เงื่อนไขจริง</em> ที่ใช้เชื่อมชิ้นทดสอบ · <strong>1 WPS อ้างอิงได้หลาย PQR</strong>
+    </div>
+
+    <h4 class="inl">รูปทรง coupon &amp; กฎตำแหน่ง</h4>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>รหัส</th><th>รูปทรง coupon</th><th>กฎตำแหน่งของ Procedure</th></tr></thead>
+      <tbody>
+        <tr><td class="code">AWS D1.1</td><td>plate / pipe</td><td>qualify <strong>แต่ละตำแหน่ง</strong>ที่จะเชื่อมผลิต</td></tr>
+        <tr><td class="code">ASME IX</td><td>plate หรือ pipe (รับรองได้<strong>ทั้งสองรูป</strong>)</td><td>qualify ตำแหน่ง <strong>ราบ (flat) → ครอบคลุมทุกตำแหน่ง</strong></td></tr>
+        <tr><td class="code">API 1104</td><td><strong>ท่อ (tubular) เสมอ</strong></td><td>qualify แบบ fixed หรือ rolled (หรือทั้งคู่ตามงาน) — <strong>ผ่านตำแหน่งหนึ่งไม่ครอบคลุมอีกตำแหน่ง</strong></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h4 class="inl">การทดสอบ (Tests) <span class="fig">Fig 5.17–5.18</span></h4>
+    <p>ออกแบบเพื่อประเมินผลของเทคนิคและความเข้ากันได้ของโลหะฐาน/ลวดเชื่อม การทดสอบที่ใช้บ่อย: <strong>Tensile, Bend, Nick-break, Macro-etch, Fillet break และ NDT</strong> (ตัวอย่างชิ้นทดสอบอยู่ใน Module 6) · งานสภาวะพิเศษอาจเพิ่ม <strong>impact, hardness, chemistry, การทดสอบกัดกร่อน/สึกหรอ</strong> — รหัสจะกำหนดเกณฑ์ยอมรับ</p>
+    <div class="note tip">
+      <span class="lbl">งานสำคัญที่สุดของ Inspector ระหว่าง qualification</span>
+      คือการ <strong>เฝ้าติดตามการเชื่อมจริงอย่างใกล้ชิด (monitor the actual welding)</strong>
+    </div>
+
+    <h3>วิธีที่ 3 — Special Test Weld Mock-ups (ละเอียด)</h3>
+    <p>ใช้กับงานรูปทรงซับซ้อนที่กังวลว่ารูปร่าง/สภาพโดยรวมจะถูกผลกระทบจากการเชื่อม สาเหตุปัญหาที่ standard test ประเมินยาก เช่น <strong>restraint สูง</strong> และ <strong>การเข้าถึงรอยต่อ</strong> — ตอบได้ด้วยการเชื่อมจำลองจริงเท่านั้น · ช่วยให้ fabricator มี “feel” ว่าทำได้จริงและวิธีใดสำเร็จ ได้ประสบการณ์จากการทดสอบแทนการแก้ปัญหาในงานผลิต</p>
+
+    <div class="note tip">
+      <span class="lbl">ลำดับการรับรอง Procedure — 9 ขั้น <span class="fig">slide 67</span></span>
+      <ol class="num" style="margin:6px 0 0;">
+        <li>เลือกตัวแปรงานเชื่อม (welding variables)</li>
+        <li>ตรวจความเหมาะสมของเครื่องมือและวัสดุ</li>
+        <li>เฝ้า fit-up และการเชื่อมจริง บันทึกตัวแปร/ข้อสังเกตสำคัญ</li>
+        <li>เลือก ระบุ และตัดชิ้นทดสอบที่ต้องการ</li>
+        <li>ทดสอบและประเมินชิ้นทดสอบ</li>
+        <li>ทบทวนผลกับข้อกำหนดของรหัสที่เกี่ยวข้อง</li>
+        <li>ปล่อย procedure ที่อนุมัติเข้าสู่การผลิต</li>
+        <li>รับรองช่างเชื่อมแต่ละคนตาม specification นี้</li>
+        <li>เฝ้าติดตามการใช้ procedure ระหว่างผลิตให้คงคุณภาพ</li>
+      </ol>
+    </div>
+
+    <h3>การนำ Procedure ไปใช้จริง &amp; In-process Monitoring</h3>
+    <ul class="clean">
+      <li>procedure คือ <strong>คำสั่งงานเชื่อม (welding instructions)</strong> ต้อง <strong>พร้อมใช้หน้างาน</strong> — มักทำเป็นการ์ดพลาสติก/กระดาษเคลือบที่ทนต่อสภาพแวดล้อมการเชื่อม</li>
+      <li>ช่วย inspector เทียบ requirement กับพารามิเตอร์จริงที่ช่างใช้</li>
+      <li>การ monitor ระหว่างผลิตยังช่วย <strong>จับข้อบกพร่องของ procedure ที่โผล่เฉพาะตอนผลิต</strong> → รายงานหัวหน้า/welding engineer เพื่อแก้ไข</li>
+      <li>แต่ละ code มี <strong>ฟอร์มมาตรฐาน</strong>สรุปข้อมูล procedure qualification (ตัวอย่างอยู่ในแต่ละ code)</li>
+    </ul>
+    <p style="font-size:14.5px;color:var(--slate);">ข้อเตือนจริง: อย่า qualify เพียงเพื่อให้ลูกค้าพอใจแล้วเก็บใส่แฟ้มบนชั้น — ช่างหน้างานต้องใช้ข้อมูลนั้นได้จริง</p>
+  </section>
+
+  <!-- 12 -->
+  <section id="s12">
+    <div class="sec-head"><div class="sec-num">12</div>
+      <h2>การรับรองช่างเชื่อม (Welder Qualification)<span class="en">Qualification of Welders</span></h2></div>
+    <p>เมื่อ procedure ผ่านการรับรองแล้ว ยัง<strong>ใช้ไม่ได้</strong>จนกว่าช่างเชื่อมแต่ละคนจะได้รับการรับรองว่าทำงานตาม procedure นั้นได้ — เป็น <strong>2 การดำเนินงานแยกกัน คนละวัตถุประสงค์</strong>:</p>
+    <div class="grid2">
+      <div class="card"><h4>Procedure Qualification</h4><p style="margin:0;font-size:14.5px;">ตัดสิน<strong>ความเข้ากันได้ของวัสดุและเทคนิค</strong></p></div>
+      <div class="card"><h4>Welder Qualification</h4><p style="margin:0;font-size:14.5px;">ตัดสิน<strong>ระดับทักษะของช่างเชื่อม (skill level)</strong></p></div>
+    </div>
+
+    <h3>Essential Variables ของช่างเชื่อม <span class="fig">slide 71, 77</span></h3>
+    <p>เน้นสิ่งที่ขึ้นกับ <strong>ความสามารถทางกายของช่าง</strong>: ตำแหน่งเชื่อม (welding position), รูปแบบรอยต่อ (joint configuration), ชนิด/ขนาดอิเล็กโทรด, กระบวนการ (process), ชนิด/ความหนาโลหะฐาน, เทคนิคเฉพาะ — รวม <strong>ทิศทางเชื่อมตั้ง uphill/downhill</strong> และ <strong>เส้นผ่านศูนย์กลางท่อ (tubing diameter)</strong></p>
+    <p style="font-size:15px;"><strong>การมาร์ค coupon:</strong> ชิ้นทดสอบที่เชื่อมเสร็จต้องระบุ ชื่อช่าง, ตำแหน่งทดสอบ และ <strong>ด้านบนของ coupon</strong> สำหรับท่อที่เชื่อมในตำแหน่ง <span class="mono">5G / 6G / 6GR</span></p>
+
+    <div class="note key">
+      <span class="lbl">ปริมาณการทดสอบ</span>
+      โดยทั่วไป welder qualification ใช้ชิ้นทดสอบ <strong>น้อยกว่า</strong> procedure qualification · บาง code อนุญาตให้ใช้ <strong>NDE เช่น radiography แทนการทดสอบแบบทำลาย</strong>ได้สำหรับ welder qualification
+    </div>
+
+    <div class="note warnbox">
+      <span class="lbl">Qualify vs Certify — ออกสอบแน่นอน!</span>
+      <strong>Qualified</strong> = ช่างได้แสดงทักษะเพียงพอที่จะทำแนวเชื่อมหนึ่ง ๆ แล้ว (เป็นความสามารถ) · <strong>Certification</strong> = <em>เอกสาร</em>ที่รองรับการ qualify นั้น · ช่างที่ผ่านการทดสอบเรียกอย่างถูกต้องว่า <strong>“qualified welder”</strong> ไม่ใช่ “certified welder”
+    </div>
+
+    <h3>อายุของการรับรอง</h3>
+    <ul class="clean">
+      <li>เมื่อ qualify แล้ว เชื่อมผลิตได้ตราบที่ <strong>ไม่ออกนอกขอบเขต</strong> (ตำแหน่ง ความหนา อิเล็กโทรด ฯลฯ)</li>
+      <li>code ส่วนใหญ่ให้ qualification คงอยู่ <strong>ไม่มีกำหนด (indefinitely)</strong> ตราบที่ช่างยังใช้กระบวนการนั้นในการผลิตต่อเนื่องอย่างได้ผล</li>
+      <li>หากผลงานต่ำกว่ามาตรฐาน (สังเกตโดย inspector/หัวหน้า) → อาจต้อง <strong>requalify</strong> และ/หรือฝึกเพิ่ม</li>
+      <li><strong>Certification สิ้นสุดเมื่อเปลี่ยนนายจ้าง</strong> — เพราะ fabricator/contractor แต่ละรายรับผิดชอบการ qualify ของตน code จึงกำหนดให้ช่าง <strong>qualify ใหม่กับนายจ้างแต่ละราย</strong></li>
+    </ul>
+
+    <div class="note tip">
+      <span class="lbl">ลำดับการรับรองช่างเชื่อม — 8 ขั้น <span class="fig">slide 81</span></span>
+      <ol class="num" style="margin:6px 0 0;">
+        <li>ระบุ essential variables</li>
+        <li>ตรวจความเหมาะสมของเครื่องมือและวัสดุ</li>
+        <li>ตรวจรูปแบบและตำแหน่งของ test coupon</li>
+        <li>เฝ้าการเชื่อมจริงให้เป็นไปตาม welding procedure</li>
+        <li>เลือก ระบุ และตัดชิ้นทดสอบที่ต้องการ</li>
+        <li>ทดสอบและประเมินชิ้นทดสอบ</li>
+        <li>จัดทำเอกสารที่จำเป็น (WPQ)</li>
+        <li>เฝ้าติดตามการเชื่อมผลิต</li>
+      </ol>
+    </div>
+
+    <h3>หลังการรับรอง — การ Monitor งานผลิต</h3>
+    <ul class="clean">
+      <li>เมื่อเริ่มผลิต inspector ต้อง monitor ให้การเชื่อมเป็นไปตามข้อกำหนด procedure และแนวเชื่อมยอมรับได้ ข้อบกพร่องต้องถูกบันทึกและแก้ไข ปัญหาซ้ำ ๆ อาจต้องแก้ทั้ง <strong>procedure หรือ personnel</strong></li>
+      <li>การมี procedure/personnel ที่ qualified <strong>ไม่ได้รับประกัน</strong>ว่าทุกแนวผลิตจะดี แต่ให้ความมั่นใจว่ามีความสามารถเพียงพอ</li>
+      <li><strong>ข้อควรระวัง:</strong> แนว qualification มักเชื่อมในสภาพที่ดีกว่างานผลิตจริง → ความผันแปรของ fit-up, joint config, การเข้าถึง อาจเพิ่มโอกาสผิดพลาด — inspector ควรหาและระบุความไม่สอดคล้องเหล่านี้<strong>ก่อน</strong>เกิดแนวเชื่อมไม่ผ่าน</li>
+    </ul>
+  </section>
+
+  <!-- 13 -->
+  <section id="s13">
+    <div class="sec-head"><div class="sec-num">13</div>
+      <h2>เนื้อหาเสริม: ตำแหน่งเชื่อม &amp; F-Number<span class="en">Supplementary — Positions, Coupons &amp; Electrode Groups</span></h2></div>
+    <p style="font-size:14.5px;color:var(--slate);">ส่วนนี้เสริมจากสไลด์ (Fig 5.19–5.32) เพื่อให้นักเรียนใช้ทบทวน/สอบได้จริง</p>
+
+    <h3>ตำแหน่งเชื่อม (Welding Positions)</h3>
+    <div class="grid2">
+      <div class="card">
+        <h4>Groove Weld (G) <span class="fig">Fig 5.20, 5.22</span></h4>
+        <ul class="clean" style="margin:0;font-size:14px;">
+          <li><strong>1G</strong> Flat (ราบ)</li>
+          <li><strong>2G</strong> Horizontal (ระดับ)</li>
+          <li><strong>3G</strong> Vertical (ตั้ง) — plate</li>
+          <li><strong>4G</strong> Overhead (เหนือศีรษะ)</li>
+          <li><strong>1G-rotated</strong> ท่อหมุน เชื่อมที่/ใกล้ยอด</li>
+          <li><strong>5G</strong> ท่อแนวนอน ตรึง ไม่หมุน</li>
+          <li><strong>6G</strong> ท่อเอียง 45° ตรึง</li>
+          <li><strong>6GR</strong> 6G + restriction ring (T/K/Y)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Fillet Weld (F) <span class="fig">Fig 5.21, 4.6</span></h4>
+        <ul class="clean" style="margin:0;font-size:14px;">
+          <li><strong>1F</strong> Flat · <strong>2F</strong> Horizontal</li>
+          <li><strong>3F</strong> Vertical · <strong>4F</strong> Overhead</li>
+          <li>ท่อ: <strong>1F</strong>(หมุน), <strong>2F</strong>(fixed), <strong>2FR</strong>(หมุน), <strong>4F</strong>, <strong>5F</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note tip">
+      <span class="lbl">กฎทอง — ตำแหน่งใดครอบคลุมตำแหน่งใด (แนวทางทั่วไป)</span>
+      <strong>6G คือตำแหน่งครอบจักรวาล</strong> — ผ่าน 6G (ท่อ) รับรองได้ทุกตำแหน่งของ groove · <strong>6GR</strong> รับรองงาน T-, K-, Y-connections · 1G รับรองเฉพาะราบ, 2G เพิ่ม horizontal — <em>ตำแหน่งยิ่งยาก ยิ่งครอบคลุมตำแหน่งง่ายกว่า</em> (ตรวจ Fig 5.19 ของรหัสที่ใช้เสมอ)
+    </div>
+
+    <h3>F-Number — กลุ่มอิเล็กโทรด SMAW (AWS D1.1) <span class="fig">Fig 5.29</span></h3>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>กลุ่ม</th><th class="code">การจัดประเภท (XX = ระดับความแข็งแรง 60–120)</th><th>ลักษณะ</th></tr></thead>
+      <tbody>
+        <tr><td class="code">F4</td><td class="code">EXX15, EXX16, EXX18 (+ -X)</td><td>Low-hydrogen (ไฮโดรเจนต่ำ)</td></tr>
+        <tr><td class="code">F3</td><td class="code">EXX10, EXX11 (+ -X)</td><td>Cellulosic, deep penetration</td></tr>
+        <tr><td class="code">F2</td><td class="code">EXX12, EXX13, EXX14 (+ -X)</td><td>Rutile, easy running</td></tr>
+        <tr><td class="code">F1</td><td class="code">EXX20, EXX24, EXX27, EXX28 (+ -X)</td><td>High deposition (iron powder)</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="note warnbox">
+      <span class="lbl">อย่าสับสน</span>
+      ตาราง F-number นี้เป็นของ <strong>AWS D1.1</strong> · ระบบ <strong>ASME Section IX (QW-432)</strong> ก็มี F-number ของตนเองแต่จัดกลุ่มต่างกัน — เวลาสอบให้ดูว่าโจทย์อ้างรหัสใด
+    </div>
+
+    <h3>เอกสารผลการรับรอง &amp; แบบรอยต่อ</h3>
+    <ul class="clean">
+      <li><strong>AWS:</strong> Welder/Welding Operator Qualification Test Record <span class="fig">Fig 5.30</span></li>
+      <li><strong>ASME:</strong> <span class="mono">QW-484</span> — Manufacturer's Record of WPQ <span class="fig">Fig 5.31</span></li>
+      <li><strong>API 1104:</strong> Coupon Test Report <span class="fig">Fig 5.32</span></li>
+      <li>แบบรอยต่อทดสอบ: AWS Tubular Butt Joint <span class="fig">Fig 5.25</span> · Fillet Weld Test Plate Option 1/2 <span class="fig">Fig 5.26–5.27</span> · T-/K-/Y joint <span class="fig">Fig 5.28</span></li>
+    </ul>
+
+    <div class="note key">
+      <span class="lbl">ความสัมพันธ์ WPS / PQR / WPQ (สรุปรวม)</span>
+      <strong>WPS</strong> = ใบสั่งงานเชื่อม (ช่วงตัวแปร) → ได้รับการสนับสนุนโดย <strong>PQR</strong> (ค่าจริง + ผลทดสอบของ procedure) · เมื่อ procedure พร้อม จึงนำมา qualify ช่างแต่ละคน → ออกเป็น <strong>WPQ</strong> (Welder Performance Qualification, เอกสารรับรองทักษะช่าง) · จำง่าย: <strong>PQR พิสูจน์ procedure / WPQ พิสูจน์คน</strong>
+    </div>
+  </section>
+
+  <!-- 14 -->
+  <section id="s14">
+    <div class="sec-head"><div class="sec-num">14</div>
+      <h2>สรุป &amp; ประเด็นที่ออกสอบบ่อย<span class="en">Summary &amp; Key Exam Points</span></h2></div>
+    <div class="note key">
+      <span class="lbl">นิยามแกนกลางของ Module นี้ <span class="fig">slide 83</span></span>
+      <strong>คุณภาพ (Quality) = ความสอดคล้องกับ “specification”</strong> ซึ่งหมายรวมข้อกำหนดในงาน/สัญญาที่อยู่ในรูป <strong>Drawings · Codes · Standards · Specifications</strong>
+    </div>
+
+    <div class="tbl-wrap">
+    <table>
+      <caption>เช็กลิสต์ความจำสำหรับสอบ</caption>
+      <thead><tr><th>หัวข้อ</th><th>สิ่งที่ต้องจำให้แม่น</th></tr></thead>
+      <tbody>
+        <tr><td>ภาษาบังคับ</td><td><span class="mono">shall/will</span> = บังคับ · <span class="mono">should/could</span> = ไม่บังคับ</td></tr>
+        <tr><td>Code vs Standard</td><td>Code มีสถานะกฎหมายเสมอ (mandatory) · Standard เป็นคำกว้างสุด ครอบ code &amp; spec</td></tr>
+        <tr><td>ANSI</td><td>ประสานงาน/ทบทวน ไม่จัดทำเอง · รับรองแล้วไม่ได้แปลว่าบังคับ · เป็นผู้แทนสหรัฐฯ ใน ISO</td></tr>
+        <tr><td>ASME Sections</td><td><strong>V = NDE</strong>, <strong>IX = Welding/Brazing Qual</strong></td></tr>
+        <tr><td>SNT-TC-1A</td><td>nonmandatory recommended practice (ASNT) สำหรับ qualify/certify บุคลากร NDT</td></tr>
+        <tr><td>Prequalified (D1.1)</td><td>4 กระบวนการ: SMAW, SAW, FCAW, GMAW (ยกเว้น short-circuit) · เหล็ก ≥ 1/8"</td></tr>
+        <tr><td>As Detailed vs As Fit-up</td><td>As Detailed = อิสระผู้ออกแบบ · As Fit-up = ตอนประกอบจริง (inspector ใช้ตัวนี้)</td></tr>
+        <tr><td>Procedure compatibility</td><td>รับรอง 4 อย่าง: base metal, filler, process, technique (ไม่ใช่ทักษะช่าง)</td></tr>
+        <tr><td>3 แนวทาง Procedure Qual</td><td>Prequalified · Actual testing · Mock-up</td></tr>
+        <tr><td>WPS / PQR / WPQ</td><td>WPS=ช่วงตัวแปร · PQR=ค่าจริง+ผล (พิสูจน์ procedure) · WPQ=พิสูจน์คน · 1 WPS ↔ หลาย PQR</td></tr>
+        <tr><td>ตำแหน่ง (Procedure)</td><td>ASME: flat → ทุกตำแหน่ง · AWS: ต่อตำแหน่ง · API: fixed/rolled แยกกัน · <strong>6G ครอบคลุมทุกตำแหน่ง</strong></td></tr>
+        <tr><td>Qualify vs Certify</td><td>Qualify = ความสามารถ · Certify = เอกสาร · เปลี่ยนนายจ้าง = qualify ใหม่ · qualification คงอยู่ไม่มีกำหนดถ้าใช้งานต่อเนื่อง</td></tr>
+        <tr><td>MTR/MTC</td><td>typical = ตาม spec · actual = วัดจริงของ heat นั้น · สอบกลับถึงผู้ผลิต</td></tr>
+        <tr><td>Color coding</td><td>ระวัง คลอไรด์ทำลายสเตนเลส, ซัลเฟอร์ทำลาย Ni alloy, สีซีดจากแดด</td></tr>
+        <tr><td>Marking ขั้นต่ำ</td><td>มุมทแยงตรงข้ามของแผ่น + ปลายทั้งสองของท่อ/รูปพรรณ · ถ่ายโอนถึง drop</td></tr>
+        <tr><td>UNS</td><td>ปี 1974 · ระบุเอกลักษณ์เท่านั้น ไม่ใช่ spec คุณภาพ · <span class="mono">G</span>=carbon/alloy steel, <span class="mono">S</span>=stainless, <span class="mono">W</span>=ลวดเชื่อม</td></tr>
+        <tr><td>Brazing</td><td>ต้อง qualify เหมือนงานเชื่อม · เทคนิคอยู่ใน ASME Sec IX</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <!-- 15 -->
+  <section id="s15">
+    <div class="sec-head"><div class="sec-num">15</div>
+      <h2>อภิธานศัพท์<span class="en">Glossary (TH–EN)</span></h2></div>
+    <div class="gloss">
+      <dl>
+        <dt>Code</dt><dd>ประมวลข้อบังคับ มีสถานะทางกฎหมาย เป็น mandatory standard</dd>
+        <dt>Standard</dt><dd>มาตรฐาน — เกณฑ์เปรียบเทียบ/วัดผล (คำกว้างสุด)</dd>
+        <dt>Specification</dt><dd>ข้อกำหนด — รายละเอียดคุณสมบัติที่ต้องการของวัสดุ/งาน</dd>
+        <dt>Tolerance</dt><dd>พิกัดความเผื่อ — การเบี่ยงเบนรวมที่ยอมให้จากขนาดออกแบบ</dd>
+        <dt>Leader / Flag</dt><dd>เส้นชี้หมายเหตุ / เลขหมายเหตุในรูปสามเหลี่ยมบนแบบ</dd>
+        <dt>Mandatory</dt><dd>บังคับ ใช้คำ shall/will (เช่น code)</dd>
+        <dt>Nonmandatory</dt><dd>ไม่บังคับ ใช้คำ should/could (เช่น recommended practice)</dd>
+        <dt>SNT-TC-1A</dt><dd>recommended practice ของ ASNT สำหรับ qualify/certify บุคลากร NDT</dd>
+        <dt>MTR / MTC</dt><dd>ใบรับรองผลทดสอบ/คุณสมบัติวัสดุจากโรงงานผู้ผลิต</dd>
+        <dt>Heat Number</dt><dd>เลขเตาหลอม ใช้สอบกลับวัสดุไปถึงผู้ผลิต</dd>
+        <dt>Traceability</dt><dd>การสอบกลับวัสดุตลอดขั้นตอนการผลิต</dd>
+        <dt>UNS</dt><dd>Unified Numbering System — ระบบเลขรวมระบุโลหะผสม (1974)</dd>
+        <dt>Essential Variable</dt><dd>ตัวแปรหลักที่หากเปลี่ยนเกินขีดจำกัดต้อง requalify</dd>
+        <dt>Prequalified</dt><dd>procedure ที่รับรองล่วงหน้า (AWS D1.1) ไม่ต้องทดสอบจริง</dd>
+        <dt>WPS</dt><dd>Welding Procedure Specification — ใบสั่งงานเชื่อม (ช่วงตัวแปร)</dd>
+        <dt>PQR</dt><dd>Procedure Qualification Record — บันทึกค่าจริง + ผลทดสอบ</dd>
+        <dt>WPQ</dt><dd>Welder Performance Qualification — เอกสารรับรองทักษะช่าง</dd>
+        <dt>As Detailed / As Fit-up</dt><dd>พิกัดในแบบ (อิสระผู้ออกแบบ) / พิกัดตอนประกอบจริง</dd>
+        <dt>Qualify vs Certify</dt><dd>การมีทักษะ vs เอกสารที่รองรับทักษะนั้น</dd>
+        <dt>NDE / NDT</dt><dd>การตรวจสอบ/ทดสอบแบบไม่ทำลาย</dd>
+      </dl>
+    </div>
+  </section>
+
+  <div class="footer">
+    <strong>ชีทสรุปฉบับสมบูรณ์ — Documents Governing Welding Inspection &amp; Qualification</strong><br>
+    <span class="en">สรุปครบทั้ง 83 หน้าของสไลด์ (อิงโครงสร้าง AWS CWI Module / AWS D1.1, ASME Sec IX, API 1104, ASTM, SNT-TC-1A)</span><br>
+    <span class="en">หมายเหตุ: ใช้เพื่อทบทวนเท่านั้น — เมื่อปฏิบัติงานจริงและทำข้อสอบ ให้ยึดฉบับล่าสุดของ code/standard ที่กำกับงานนั้นเสมอ</span>
+  </div>
+
+</div>
+
+<button class="totop" id="totop" aria-label="กลับขึ้นบน">↑</button>
+<script>
+  var btn=document.getElementById('totop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>500){btn.classList.add('show');}else{btn.classList.remove('show');}
+  });
+  btn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+</script>
+</body>
+</html>
